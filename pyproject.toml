@@ -550,7 +550,6 @@ name = "phase-7 primitive does not import LLM SDKs"
 type = "forbidden"
 source_modules = ["codegenie.primitives.vuln_provenance"]
 as_packages = true
-include_external_packages = true
 # Mirrors `_fence.FORBIDDEN_LLM_SDKS` after PEP-503 canonicalization (S1-05 / ADR-0003).
 # `sentence_transformers` (underscore = import name) here; `sentence-transformers`
 # (hyphen = distribution name) in `FORBIDDEN_LLM_SDKS`. `anthropic` is intentionally

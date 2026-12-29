@@ -102,8 +102,8 @@ def test_phase7_contract_include_external_packages_true() -> None:
     """AC-1.d: ``include_external_packages = true`` is required for
     import-linter to traverse third-party packages (the LLM SDKs) in
     transitive-import reasoning."""
-    contract = _load_phase7_contract()
-    assert contract.get("include_external_packages") is True, (
-        f"`{_CONTRACT_NAME}` must declare `include_external_packages = true` "
-        f"so transitive imports through third-party packages are reasoned about."
+    data = tomllib.loads(_PYPROJECT_PATH.read_text(encoding="utf-8"))
+    assert data["tool"]["importlinter"].get("include_external_packages") is True, (
+        "The import-linter configuration must enable external packages globally "
+        "so third-party imports are included in the graph."
     )
